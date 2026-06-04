@@ -14,7 +14,7 @@ public class NavMeshSurfaceManagement : MonoBehaviour
         _navmeshSurface.hideEditorLogs = true;
     }
 
-    public void RebakeNavMeshSurface() 
+    public void RebakeNavMeshSurface()
     {
         _navmeshSurface.BuildNavMesh();
     }
