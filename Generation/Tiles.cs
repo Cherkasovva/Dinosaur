@@ -1,16 +1,29 @@
 using UnityEngine;
 
-public class Tiles : MonoBehaviour
+public static class Tiles
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public enum TileType
     {
-        
+        Floor,
+        Wall,
+        Water,
+        Trap
     }
 
-    // Update is called once per frame
-    void Update()
+    public class LevelTile
     {
-        
+        public TileType Type { get; set; }
+        public int RegionId { get; set; }
+        public int X { get; set; }
+        public int Y { get; set; }
+        public bool IsWalkable => Type == TileType.Floor;
+
+        public LevelTile(int x, int y)
+        {
+            X = x;
+            Y = y;
+            Type = TileType.Wall;
+            RegionId = -1;
+        }
     }
 }
